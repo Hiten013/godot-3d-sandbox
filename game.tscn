@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dd6hoacvt5u76"]
+
+[ext_resource type="PackedScene" uid="uid://db3hnp0fqv6cl" path="res://player/Player.tscn" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://dq3bqqpnfenu5" path="res://level/checkboard.png" id="1_e2o6t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc0e3"]
+albedo_color = Color(0.95, 0.68083334, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80nbo"]
+albedo_color = Color(0.6699618, 0.37023824, 0.18838614, 1)
+albedo_texture = ExtResource("1_e2o6t")
+uv1_triplanar = true
+
+[sub_resource type="Environment" id="Environment_4x6ff"]
+background_mode = 1
+background_color = Color(0.37376618, 0.56873894, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8194524, 0.46131513, 0.6623961, 1)
+tonemap_mode = 2
+tonemap_exposure = 0.55
+tonemap_white = 8.27
+fog_mode = 1
+fog_density = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jktm"]
+
+[node name="Game" type="Node3D" unique_id=1124744487]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1395019441]
+transform = Transform3D(0.22754058, -0.9737686, 0, 0.9737686, 0.22754058, 0, 0, 0, 1, -14.814709, -5.8571076, 0.036014557)
+use_collision = true
+radius = 6.0
+material = SubResource("StandardMaterial3D_fc0e3")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1053685269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38786376, -13.863981, 0.08661604)
+use_collision = true
+size = Vector3(15, 25.997925, 15)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="Player" parent="." unique_id=1657416237 instance=ExtResource("1_80nbo")]
+transform = Transform3D(-0.32333794, 0, 0.9462836, 0, 1, 0, -0.9462836, 0, -0.32333794, 29.99127, 0.722888, 0.8663244)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=296127360]
+transform = Transform3D(0.9861655, -0.036542673, 0.16168565, -0.1657637, -0.21740052, 0.96190405, 0, -0.9753982, -0.22045034, 0, 11.94863, 0.43876457)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=460317318]
+environment = SubResource("Environment_4x6ff")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2014751333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.19303, -14.367393, -0.17922735)
+use_collision = true
+size = Vector3(15, 25.997925, 15)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1447339804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.19303, -14.367393, -0.17922735)
+use_collision = true
+size = Vector3(15, 25.997925, 15)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="." unique_id=163417809]
+transform = Transform3D(0.16251403, -0.9867061, 0, 0.9867061, 0.16251403, 0, 0, 0, 1, 15.073557, -6.010627, 0.072029114)
+use_collision = true
+radius = 6.0
+material = SubResource("StandardMaterial3D_7jktm")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=446787835]
+transform = Transform3D(0.9978021, -0.06626473, 0, 0.06626473, 0.9978021, 0, 0, 0, 1, 30.773296, -12.992506, 0.122630596)
+use_collision = true
+size = Vector3(15, 25.997925, 15)
+material = SubResource("StandardMaterial3D_80nbo")
